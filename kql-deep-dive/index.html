@@ -28,7 +28,7 @@
 <body data-page="kql">
   <div class="layout" style="--accent:var(--d5)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -61,7 +61,7 @@
       <h2 id="model">The KQL data model &amp; pipe structure</h2>
       <p>KQL is the query language of an <strong>Eventhouse</strong> and its <strong>KQL databases</strong>. It is <strong>read-only</strong>: you query and shape data, but ingestion and table management use separate management (control) commands, which start with a dot (<code>.create</code>, <code>.ingest</code>). A query starts from a table and flows through a <strong>pipeline</strong> of operators separated by the pipe character <code>|</code>; each step transforms the table and passes it on.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   T["Table<br/>SensorReadings"] --> F["where<br/>filter rows"]
@@ -69,8 +69,8 @@ flowchart LR
   A --> S["sort / top<br/>order"]
   S --> P["project<br/>select columns"]
         </div>
-        <div class="mm-cap">Get data → filter → summarize → sort → select. The order of steps changes both the result and the performance.</div>
-      </div>
+        <figcaption class="mm-cap">Get data → filter → summarize → sort → select. The order of steps changes both the result and the performance.</figcaption>
+      </figure>
 
       <div class="code-block"><span class="lang">KQL · the shape of every query</span><pre class="code"><code>SensorReadings                              <span class="cm">// 1. table (data source)</span>
 | <span class="kw">where</span> Timestamp &gt; ago(1h)               <span class="cm">// 2. filter early</span>
@@ -261,7 +261,7 @@ SensorReadings
 
       <div class="table-wrap">
         <table class="tbl t-slate">
-          <thead><tr><th></th><th>Update policy</th><th>Materialized view</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Update policy</th><th>Materialized view</th></tr></thead>
           <tbody>
             <tr><td>When it runs</td><td><strong>At ingestion time</strong>, per batch, before data is queryable in the target</td><td><strong>In the background</strong>, after ingestion — source rows are queryable immediately</td></tr>
             <tr><td>Good for</td><td>Row-level transforms, enrichment, filtering, splitting a stream (bronze→silver)</td><td><strong>Aggregations</strong> and deduplication (<code>arg_max</code>) kept always-fresh (gold)</td></tr>

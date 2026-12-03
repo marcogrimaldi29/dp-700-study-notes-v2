@@ -28,7 +28,7 @@
 <body data-page="implement">
   <div class="layout" style="--accent:var(--d1)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -120,7 +120,7 @@
       <!-- ============================================================= -->
       <h2 id="lifecycle"><span class="num">1.2</span> Implement lifecycle management</h2>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   DEVWS["Dev workspace"] <-->|"commit / update"| GIT["Git repo<br/>Azure DevOps or GitHub"]
@@ -129,8 +129,8 @@ flowchart LR
   DEVWS -->|"deployment pipeline"| TESTWS["Test workspace"]
   TESTWS -->|"deployment pipeline"| PRODWS["Prod workspace"]
         </div>
-        <div class="mm-cap">Git handles versioning and review; deployment pipelines handle promotion between environments. They are complementary, not alternatives.</div>
-      </div>
+        <figcaption class="mm-cap">Git handles versioning and review; deployment pipelines handle promotion between environments. They are complementary, not alternatives.</figcaption>
+      </figure>
 
       <h3 id="git">Version control with Git integration</h3>
       <ul>
@@ -189,7 +189,7 @@ flowchart LR
 
       <p>Fabric security is layered. Work top-down: a user must clear <em>every</em> layer to see a row.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   T["Tenant settings<br/>(admin portal)"] --> C["Capacity settings"]
@@ -202,8 +202,8 @@ flowchart TD
   D --> DDM["DDM — masked values"]
   D --> FLS["OneLake data access roles — folders"]
         </div>
-        <div class="mm-cap">Six layers. Exam questions almost always name the granularity — rows, columns, whole objects, folders — which tells you the layer.</div>
-      </div>
+        <figcaption class="mm-cap">Six layers. Exam questions almost always name the granularity — rows, columns, whole objects, folders — which tells you the layer.</figcaption>
+      </figure>
 
       <h3 id="workspace-roles">Workspace-level access controls</h3>
       <div class="table-wrap">
@@ -393,7 +393,7 @@ GRANT UNMASK TO [fraud-team@contoso.com];</code></pre></div>
 
       <h3 id="patterns">Orchestration patterns, parameters and dynamic expressions</h3>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   SCH["Schedule or event trigger"] --> LOOKUP["Lookup<br/>read watermark / file list"]
@@ -406,8 +406,8 @@ flowchart TD
   NB2 --> SP["Stored procedure<br/>update watermark"]
   SP --> REF["Semantic model refresh"]
         </div>
-        <div class="mm-cap">The canonical medallion pipeline: look up state, iterate, copy, branch, transform, record the new watermark, refresh downstream.</div>
-      </div>
+        <figcaption class="mm-cap">The canonical medallion pipeline: look up state, iterate, copy, branch, transform, record the new watermark, refresh downstream.</figcaption>
+      </figure>
 
       <h4>Control-flow activities worth knowing</h4>
       <div class="table-wrap">

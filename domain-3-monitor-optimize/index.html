@@ -28,7 +28,7 @@
 <body data-page="monitor">
   <div class="layout" style="--accent:var(--d3)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -138,7 +138,7 @@
       <!-- ============================================================= -->
       <h2 id="errors"><span class="num">3.2</span> Identify and resolve errors</h2>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   F["Run failed"] --> H["Monitoring hub<br/>find the failed run and activity"]
@@ -150,8 +150,8 @@ flowchart TD
   C -->|"Capacity / throttling"| K["Capacity Metrics app<br/>scale, reschedule, reduce concurrency"]
   C -->|"Permission"| P["Workspace role, item permission<br/>source-side IAM"]
         </div>
-        <div class="mm-cap">Triage flow: always start in the monitoring hub, classify the error, then act on the class rather than guessing.</div>
-      </div>
+        <figcaption class="mm-cap">Triage flow: always start in the monitoring hub, classify the error, then act on the class rather than guessing.</figcaption>
+      </figure>
 
       <h3 id="pipeline-errors">Pipeline errors</h3>
       <div class="table-wrap">
@@ -286,7 +286,7 @@ flowchart TD
       <h2 id="optimize"><span class="num">3.3</span> Optimize performance</h2>
 
       <h3 id="lakehouse-opt">Optimizing a Lakehouse table</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   S([Lakehouse table is slow]) --> Q1{Symptom}
@@ -296,8 +296,8 @@ flowchart TD
   Q1 -->|"Reads slow across the board"| VO["V-Order enabled<br/>plus OPTIMIZE"]
   Q1 -->|"Huge table, always filtered by date"| P["Partition by a<br/>low-cardinality column"]
         </div>
-        <div class="mm-cap">Match the maintenance operation to the symptom — they are not interchangeable.</div>
-      </div>
+        <figcaption class="mm-cap">Match the maintenance operation to the symptom — they are not interchangeable.</figcaption>
+      </figure>
       <ul>
         <li><strong>Table maintenance</strong> can be run ad hoc from the Lakehouse UI (Run OPTIMIZE / VACUUM), from Spark SQL, or scheduled in a pipeline or notebook.</li>
         <li><strong>Auto Compaction</strong> and <strong>Optimize Write</strong> reduce the small-file problem at write time so you need fewer manual OPTIMIZE runs.</li>
@@ -398,7 +398,7 @@ SELECT * FROM sys.dm_exec_requests WHERE status &lt;&gt; <span class="st">'Compl
 | summarize Extents = count(), Rows = sum(RowCount), Size = sum(OriginalSize)</code></pre></div>
 
       <h3 id="spark-opt">Optimizing Spark performance</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   S([Spark job is slow]) --> UI["Diagnose in the Spark UI"]
@@ -409,8 +409,8 @@ flowchart TD
   UI -->|"Thousands of tiny input files"| SF["OPTIMIZE the table<br/>optimize write on ingest"]
   UI -->|"Minutes before the first task"| CS["Cold start<br/>use a starter pool"]
         </div>
-        <div class="mm-cap">Every Spark answer starts from a symptom in the Spark UI — the exam gives you that symptom in the stem.</div>
-      </div>
+        <figcaption class="mm-cap">Every Spark answer starts from a symptom in the Spark UI — the exam gives you that symptom in the stem.</figcaption>
+      </figure>
       <div class="table-wrap">
         <table class="tbl t-red">
           <thead><tr><th>Technique</th><th>How</th><th>Use when</th></tr></thead>

@@ -28,7 +28,7 @@
 <body data-page="pyspark">
   <div class="layout" style="--accent:var(--d6)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -61,7 +61,7 @@
       <h2 id="model">The Spark execution model</h2>
       <p>A Fabric notebook running the Spark kernel is a distributed program. One <strong>driver</strong> plans the work and coordinates; many <strong>executors</strong> do the work in parallel across a pool of worker nodes. Data is split into <strong>partitions</strong>, and each partition is processed by one <strong>task</strong> on one core.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   D["Driver<br/>builds the plan, schedules tasks"] --> E1["Executor 1<br/>cores run tasks"]
@@ -71,8 +71,8 @@ flowchart TD
   E2 --> P2["Partitions"]
   E3 --> P3["Partitions"]
         </div>
-        <div class="mm-cap">Partitions are the unit of parallelism: Spark runs as many tasks at once as there are free cores across the executors.</div>
-      </div>
+        <figcaption class="mm-cap">Partitions are the unit of parallelism: Spark runs as many tasks at once as there are free cores across the executors.</figcaption>
+      </figure>
 
       <h3 id="lazy">Transformations vs actions</h3>
       <p>Spark uses <strong>lazy evaluation</strong>. Transformations only build up a plan; nothing runs until an <strong>action</strong> forces execution. This is why a cell with ten <code>withColumn</code> calls returns instantly, and the one <code>.count()</code> at the end takes a minute.</p>
@@ -326,7 +326,7 @@ agg = (stream
       <h2 id="performance">Performance &amp; optimization</h2>
       <p>Partitions are the unit of parallelism, and the <strong>shuffle</strong> — moving data across the network for wide operations — is the usual bottleneck. Diagnose in the Spark UI, then match the fix to the symptom.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   S([Spark job is slow]) --> UI["Diagnose in the Spark UI"]
@@ -336,8 +336,8 @@ flowchart TD
   UI -->|"Thousands of tiny files"| SF["OPTIMIZE the table<br/>enable optimize write"]
   UI -->|"Driver OOM"| DR["Avoid collect() / toPandas()<br/>on large data"]
         </div>
-        <div class="mm-cap">Read the symptom off the Spark UI, then apply the matching fix. Most "slow Spark" questions map to exactly one of these branches.</div>
-      </div>
+        <figcaption class="mm-cap">Read the symptom off the Spark UI, then apply the matching fix. Most "slow Spark" questions map to exactly one of these branches.</figcaption>
+      </figure>
 
       <div class="table-wrap">
         <table class="tbl t-purple">

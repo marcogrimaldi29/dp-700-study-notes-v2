@@ -9,6 +9,9 @@
   --ms-blue-dark: #10508f;
   --ms-blue-darker: #0b3d6e;
   --ms-blue-light: #4a9ae0;
+  /* Text-only shade of the brand blue for small text on tinted fills, where
+     #0f6cbd falls just short of 4.5:1. The brand blue stays for borders and bars. */
+  --ms-blue-text: #0c5ea6;
   --fabric-teal: #0d7d72;
   --fabric-cyan: #00b7c3;
   --ms-purple: #5c2d91;
@@ -38,7 +41,7 @@
   --border-strong: #cdd6e4;
   --text: #1b1f27;
   --text-soft: #4a5160;
-  --text-muted: #6a7180;
+  --text-muted: #5f6676; /* 5.1:1 even where the page's top-right glow sits behind it */
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
   --shadow-md: 0 4px 12px rgba(16, 24, 40, .08), 0 2px 4px rgba(16, 24, 40, .04);
   --shadow-lg: 0 12px 32px rgba(16, 24, 40, .12);
@@ -67,6 +70,7 @@ html[data-theme="dark"] {
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, .55);
   --ms-blue: #3d9ae8;
   --ms-blue-light: #6bb4ef;
+  --ms-blue-text: #6bb4ef;
   --d0: #3d9ae8;
   --d1: #a37bd6;
   --d2: #2aa89b;
@@ -96,8 +100,28 @@ body {
 
 a { color: var(--ms-blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so colour is never the only cue (WCAG 1.4.1). */
+:is(.content, .page-wide) :is(p, li, td, dd) a, .callout a, .issue-note a {
+  text-decoration: underline; text-underline-offset: .15em; }
 
 img { max-width: 100%; }
+
+/* ===================== Keyboard & screen-reader helpers ===================== */
+:focus-visible { outline: 3px solid var(--ms-blue); outline-offset: 2px; }
+/* Inside containers that clip overflow, draw the outline inwards so it isn't cut off. */
+:is(.table-wrap, pre.code) :focus-visible { outline-offset: -3px; }
+.table-wrap:focus-visible, pre.code:focus-visible, .mermaid-wrap:focus-visible { outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -200px; z-index: 300;
+  background: var(--surface); color: var(--text); font-weight: 600;
+  padding: 10px 16px; border-radius: var(--radius-sm); border: 2px solid var(--ms-blue);
+  box-shadow: var(--shadow-md); }
+.skip-link:focus { top: 10px; }
 
 /* ===================== Header / top nav ===================== */
 .site-header {
@@ -119,7 +143,7 @@ img { max-width: 100%; }
   padding: 7px 12px; border-radius: 8px; white-space: nowrap;
 }
 .top-nav a:hover { background: var(--surface-3); text-decoration: none; }
-.top-nav a.active { color: var(--ms-blue); background: color-mix(in srgb, var(--ms-blue) 12%, transparent); }
+.top-nav a.active { color: var(--ms-blue-text); background: color-mix(in srgb, var(--ms-blue) 12%, transparent); }
 
 .header-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .icon-btn {
@@ -139,7 +163,7 @@ img { max-width: 100%; }
 /* ===================== Layout ===================== */
 .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px;
   max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 80px; }
-.page-wide { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 80px; }
+.page-wide { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 80px; overflow-wrap: break-word; }
 
 /* Sidebar TOC */
 .toc {
@@ -147,23 +171,26 @@ img { max-width: 100%; }
   align-self: start; max-height: calc(100vh - var(--header-h) - 48px);
   overflow-y: auto; padding-right: 6px;
 }
-.toc h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--text-muted);
+.toc .toc-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .09em; color: var(--text-muted);
   margin: 0 0 10px; padding-left: 12px; }
 .toc ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
 .toc li a { display: block; padding: 6px 12px; font-size: .87rem; color: var(--text-soft);
   border-left: 2px solid transparent; margin-left: -2px; border-radius: 0 6px 6px 0; }
 .toc li a:hover { background: var(--surface-3); text-decoration: none; }
 .toc li a.toc-h3 { padding-left: 24px; font-size: .82rem; color: var(--text-muted); }
-.toc li a.active { color: var(--ms-blue); border-left-color: var(--ms-blue); font-weight: 600;
+.toc li a.active { color: var(--ms-blue-text); border-left-color: var(--ms-blue); font-weight: 600;
   background: color-mix(in srgb, var(--ms-blue) 8%, transparent); }
 
-.content { min-width: 0; }
+/* Long unbroken strings (slash-joined lists, URLs) wrap instead of widening the page at 320px. */
+.content { min-width: 0; overflow-wrap: break-word; }
 
 /* ===================== Hero ===================== */
 .hero {
   position: relative; overflow: hidden;
   border-radius: 18px; padding: 54px 44px;
-  background: linear-gradient(125deg, var(--ms-blue-darker), var(--ms-blue) 45%, var(--fabric-teal) 85%, var(--fabric-cyan));
+  /* Fixed, darker stops in both themes so white text keeps at least 4.5:1 at
+     every width (the old cyan end fell to about 2.3:1). */
+  background: linear-gradient(125deg, #0b3d6e, #0c5a9e 45%, #0a5f57 85%, #0b5560);
   color: #fff; box-shadow: var(--shadow-lg); margin-bottom: 34px;
 }
 .hero::after {
@@ -184,18 +211,27 @@ img { max-width: 100%; }
 /* Keep hero text/content above both decorative layers */
 .hero > * { position: relative; z-index: 1; }
 .hero h1 { margin: 0 0 10px; font-size: 2.5rem; line-height: 1.1; font-weight: 700; letter-spacing: -.5px; }
-.hero p { margin: 0; font-size: 1.12rem; max-width: 720px; color: rgba(255,255,255,.92); }
+.hero p { margin: 0; font-size: 1.12rem; max-width: 720px; color: #fff; }
+/* Chips sit on a dark tint rather than a white one, which lightened the banner behind the text. */
 .hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .12em; background: rgba(255,255,255,.18);
+  text-transform: uppercase; letter-spacing: .12em; background: rgba(0,0,0,.24);
+  border: 1px solid rgba(255,255,255,.28);
   padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
 .hero .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.hero .hero-meta span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22);
+.hero .hero-meta span { background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.28);
   padding: 6px 13px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
 
 /* page header (domain pages) */
 .page-head { border-left: 5px solid var(--accent, var(--ms-blue)); padding: 4px 0 4px 18px; margin-bottom: 8px; }
 .page-head .kicker { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--accent, var(--ms-blue)); }
+  color: var(--accent-ink); }
+/* Text-only shade of each page's accent: darker in the light theme so small
+   accent-coloured text reaches 4.5:1, the accent itself in the dark theme.
+   The accent stays as is for borders, bars and stripes. */
+.page-head, .nav-card, .weight-row, .stat, ol.steps {
+  --accent-ink: color-mix(in srgb, var(--accent, var(--ms-blue)) 78%, #000); }
+html[data-theme="dark"] :is(.page-head, .nav-card, .weight-row, .stat, ol.steps) {
+  --accent-ink: var(--accent, var(--ms-blue)); }
 .page-head h1 { margin: 4px 0 6px; font-size: 2rem; line-height: 1.15; }
 .page-head p { margin: 0; color: var(--text-soft); max-width: 760px; }
 
@@ -209,7 +245,7 @@ img { max-width: 100%; }
 .content strong { color: var(--text); }
 .content ul, .content ol { padding-left: 22px; }
 .content li { margin: 5px 0; }
-.content code { font-family: var(--mono); font-size: .88em; background: var(--surface-3);
+.content code { font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; background: var(--surface-3);
   padding: 2px 6px; border-radius: 5px; color: var(--ms-purple); }
 html[data-theme="dark"] .content code { color: #d6a8ff; }
 
@@ -228,7 +264,7 @@ html[data-theme="dark"] .content code { color: #d6a8ff; }
 .nav-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent, var(--ms-blue)); }
 .nav-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); text-decoration: none; border-color: var(--border-strong); }
 .nav-card .nc-badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--accent, var(--ms-blue)); margin-bottom: 8px; }
+  text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
 .nav-card h3 { margin: 0 0 8px; font-size: 1.18rem; }
 .nav-card p { margin: 0 0 14px; color: var(--text-soft); font-size: .92rem; }
 .nav-card .nc-foot { font-size: .82rem; color: var(--text-muted); font-weight: 600; }
@@ -237,7 +273,7 @@ html[data-theme="dark"] .content code { color: #d6a8ff; }
 .weight-list { display: flex; flex-direction: column; gap: 16px; margin: 4px 0; }
 .weight-row .wr-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
 .weight-row .wr-name { font-weight: 600; color: var(--text); }
-.weight-row .wr-pct { font-weight: 700; color: var(--accent, var(--ms-blue)); font-variant-numeric: tabular-nums; }
+.weight-row .wr-pct { font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 .progress { height: 12px; background: var(--surface-3); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
 .progress > span { display: block; height: 100%; width: 0; border-radius: 999px;
   background: linear-gradient(90deg, var(--accent, var(--ms-blue)), color-mix(in srgb, var(--accent, var(--ms-blue)) 55%, #fff));
@@ -259,10 +295,13 @@ html[data-theme="dark"] .callout.exam .ct-title { color: var(--ms-amber); }
 .callout.tip { border-left: 5px solid var(--ms-green); background: color-mix(in srgb, var(--ms-green) 9%, var(--surface)); }
 .callout.tip::before { content: "💡"; }
 .callout.tip .ct-title { color: var(--ms-green); }
+html[data-theme="dark"] .callout.tip .ct-title { color: #3fb950; }
 
 .callout.warn { border-left: 5px solid var(--ms-orange); background: color-mix(in srgb, var(--ms-orange) 9%, var(--surface)); }
 .callout.warn::before { content: "⚠️"; }
-.callout.warn .ct-title { color: var(--ms-orange); }
+/* Text-only shades: the brand orange stays on the border. */
+.callout.warn .ct-title { color: #b03000; }
+html[data-theme="dark"] .callout.warn .ct-title { color: #ff8c5a; }
 
 .callout.note { border-left: 5px solid var(--ms-blue); background: color-mix(in srgb, var(--ms-blue) 8%, var(--surface)); }
 .callout.note::before { content: "📘"; }
@@ -276,7 +315,8 @@ html[data-theme="dark"] .callout.code-note .ct-title { color: #c79bf0; }
 /* ===================== Tables ===================== */
 .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
 table.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--surface); min-width: 520px; }
-table.tbl thead th { background: linear-gradient(180deg, var(--ms-blue), var(--ms-blue-dark)); color: #fff;
+/* Fixed blues in both themes: the dark theme's lighter --ms-blue left white headers at 3:1. */
+table.tbl thead th { background: linear-gradient(180deg, #0f6cbd, #10508f); color: #fff;
   text-align: left; padding: 11px 14px; font-weight: 600; position: sticky; top: 0; }
 table.tbl.t-purple thead th { background: linear-gradient(180deg, #5c2d91, #45216e); }
 table.tbl.t-red thead th { background: linear-gradient(180deg, #d83b01, #a32d01); }
@@ -291,7 +331,7 @@ table.tbl td:first-child { color: var(--text); font-weight: 600; }
 /* pills / badges */
 .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .76rem; font-weight: 700;
   line-height: 1.5; white-space: nowrap; }
-.pill.p-blue { background: color-mix(in srgb, var(--ms-blue) 16%, transparent); color: var(--ms-blue); }
+.pill.p-blue { background: color-mix(in srgb, var(--ms-blue) 16%, transparent); color: var(--ms-blue-text); }
 .pill.p-green { background: color-mix(in srgb, var(--ms-green) 16%, transparent); color: var(--ms-green); }
 .pill.p-amber { background: color-mix(in srgb, var(--ms-amber) 22%, transparent); color: #8a6100; }
 .pill.p-red { background: color-mix(in srgb, var(--ms-red) 16%, transparent); color: var(--ms-red); }
@@ -332,8 +372,9 @@ dl.terms dd { margin: 2px 0 0; color: var(--text-soft); }
 ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
 ol.steps > li { position: relative; padding-left: 44px; margin: 14px 0; }
 ol.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: -2px;
-  width: 30px; height: 30px; border-radius: 50%; background: var(--accent, var(--ms-blue)); color: #fff;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--accent-ink); color: #fff;
   display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+html[data-theme="dark"] ol.steps > li::before { color: #0b0f17; }
 
 /* ===================== Footer ===================== */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface);
@@ -341,12 +382,13 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
 .footer-inner { max-width: var(--maxw); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px 44px; }
 .footer-col { flex: 1 1 200px; min-width: 0; }
 .footer-col-author { flex: 2.2 1 320px; }
-.footer-inner h5 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 12px; }
+.footer-inner h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 12px; }
 .maintainer-badge { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .07em; color: var(--ms-green);
+  text-transform: uppercase; letter-spacing: .07em; color: #0b6a0b;
   background: color-mix(in srgb, var(--ms-green) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--ms-green) 38%, transparent);
   padding: 3px 10px; border-radius: 999px; margin-bottom: 7px; }
+html[data-theme="dark"] .maintainer-badge { color: #4cc24c; }
 .issue-note { background: color-mix(in srgb, var(--ms-blue) 12%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--ms-blue) 40%, var(--border)); border-radius: var(--radius);
   padding: 14px 16px; margin-top: 12px; font-size: .9rem; color: var(--text-soft); line-height: 1.5; }
@@ -357,7 +399,7 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
 .author-card > img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--ms-blue); object-fit: cover; }
 .author-card .ac-name { font-weight: 700; color: var(--text); }
 .author-card .ac-role { font-size: .85rem; color: var(--text-muted); }
-.author-links { display: flex; gap: 8px; margin-top: 10px; }
+.author-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .author-links a { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600;
   padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); }
 .author-links a:hover { background: var(--surface-3); }
@@ -398,7 +440,8 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
 .lead { font-size: 1.08rem; color: var(--text-soft); }
 .divider { height: 1px; background: var(--border); margin: 30px 0; border: 0; }
 .float-btn { position: fixed; right: 22px; z-index: 60; opacity: 0; pointer-events: none; transition: .25s; text-decoration: none; }
-.float-btn.show { opacity: 1; pointer-events: auto; }
+/* A hidden button that takes keyboard focus appears, so focus is never invisible. */
+.float-btn.show, .float-btn:focus-visible { opacity: 1; pointer-events: auto; }
 .back-top { bottom: 22px; }
 .float-theme { bottom: 70px; }
 .float-home { bottom: 118px; }
@@ -406,7 +449,7 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
 
 .stat-grid { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
 .stat { flex: 1 1 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; box-shadow: var(--shadow-sm); }
-.stat .s-num { font-size: 1.8rem; font-weight: 800; color: var(--accent, var(--ms-blue)); line-height: 1; }
+.stat .s-num { font-size: 1.8rem; font-weight: 800; color: var(--accent-ink); line-height: 1; }
 .stat .s-lbl { font-size: .82rem; color: var(--text-muted); margin-top: 6px; }
 
 /* ===================== Responsive ===================== */
@@ -415,11 +458,15 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
   .toc { display: none; }
   /* Author spans the full row; the two link columns pair up side-by-side below */
   .footer-col-author { flex-basis: 100%; }
-  /* Collapse the nav into a dropdown before the tabs would wrap to two lines */
+}
+/* Collapse the nav into a dropdown before the tabs would crowd the site name or wrap to two lines */
+@media (max-width: 1080px) {
   .top-nav { position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column;
     background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 14px;
-    transform: translateY(-140%); transition: .25s; box-shadow: var(--shadow-md); }
-  .top-nav.open { transform: translateY(0); }
+    transform: translateY(-140%); box-shadow: var(--shadow-md);
+    /* Hidden, not just moved off-screen, so its links leave the Tab order while closed. */
+    visibility: hidden; transition: transform .25s, visibility 0s .25s; }
+  .top-nav.open { transform: translateY(0); visibility: visible; transition: transform .25s, visibility 0s; }
   .nav-toggle { display: inline-flex; }
 }
 @media (max-width: 760px) {
@@ -431,9 +478,17 @@ ol.steps > li::before { counter-increment: step; content: counter(step); positio
     margin: 0; text-align: right; }
   .code-block > pre.code { border-top-left-radius: 0; border-top-right-radius: 0; }
 }
+/* The header can't fit the full site name on the narrowest screens, or beside the full row of
+   tabs just above the width where they fold into the menu. */
+@media (max-width: 420px), (min-width: 1081px) and (max-width: 1160px) { .brand-full { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 
 @media print {
-  .site-header, .toc, .site-footer, .float-btn, .pager { display: none; }
+  .site-header, .toc, .site-footer, .float-btn, .pager, .skip-link { display: none; }
   .layout { grid-template-columns: 1fr; }
   body { background: #fff; }
 }

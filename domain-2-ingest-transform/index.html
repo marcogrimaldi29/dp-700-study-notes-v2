@@ -28,7 +28,7 @@
 <body data-page="ingest">
   <div class="layout" style="--accent:var(--d2)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -50,7 +50,7 @@
       <h2 id="loading-patterns"><span class="num">2.1</span> Design and implement loading patterns</h2>
 
       <h3 id="full-vs-incremental">Full vs incremental loads</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   S([Loading strategy]) --> Q1{Volume and change rate}
@@ -64,8 +64,8 @@ flowchart TD
   CDC --> MERGE
   HASH --> MERGE
         </div>
-        <div class="mm-cap">Change detection drives the design; MERGE is almost always how the change lands in Delta.</div>
-      </div>
+        <figcaption class="mm-cap">Change detection drives the design; MERGE is almost always how the change lands in Delta.</figcaption>
+      </figure>
 
       <div class="table-wrap">
         <table class="tbl t-teal">
@@ -95,7 +95,7 @@ flowchart TD
       </ol>
 
       <h3 id="dimensional">Preparing data for a dimensional model</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   SRC["Source systems"] --> BRZ["Bronze<br/>raw, as landed, append-only"]
@@ -104,8 +104,8 @@ flowchart LR
   GLD --> DIM["Dimension tables<br/>surrogate keys, SCD"]
   GLD --> FCT["Fact tables<br/>measures + dimension FKs"]
         </div>
-        <div class="mm-cap">The medallion architecture. Bronze preserves history and enables replay; gold is what BI consumes.</div>
-      </div>
+        <figcaption class="mm-cap">The medallion architecture. Bronze preserves history and enables replay; gold is what BI consumes.</figcaption>
+      </figure>
 
       <div class="table-wrap">
         <table class="tbl t-teal">
@@ -166,7 +166,7 @@ dim = DeltaTable.forName(spark, <span class="st">"gold_dim_customer"</span>)
       </div>
 
       <h3 id="streaming-patterns">Designing a streaming loading pattern</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   SRC["Event sources<br/>Event Hubs · IoT Hub · Kafka · custom app · CDC"] --> ES["Eventstream<br/>route, filter, transform"]
@@ -175,8 +175,8 @@ flowchart LR
   ES --> ACT["Activator<br/>rules and alerts"]
   LH --> SSS["Spark structured streaming<br/>enrich, aggregate"]
         </div>
-        <div class="mm-cap">A stream commonly fans out: Eventhouse for immediate analytics, Lakehouse for durable history, Activator for reaction.</div>
-      </div>
+        <figcaption class="mm-cap">A stream commonly fans out: Eventhouse for immediate analytics, Lakehouse for durable history, Activator for reaction.</figcaption>
+      </figure>
       <p><strong>Hot / warm / cold</strong> is the design vocabulary: the hot path optimizes for latency (Eventhouse), the warm path for joinability and durability (Lakehouse Delta), the cold path for cheap long-term retention (OneLake, possibly reached via shortcut).</p>
 
       <!-- ============================================================= -->
@@ -392,7 +392,7 @@ filled = latest.withColumn(<span class="st">"region"</span>, coalesce(col(<span 
       <p>Query acceleration adds a <strong>cached, indexed copy</strong> of shortcut data inside the Eventhouse so KQL queries over it approach native-table speed.</p>
       <div class="table-wrap">
         <table class="tbl t-teal">
-          <thead><tr><th></th><th>Standard shortcut</th><th>Query-accelerated shortcut</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Standard shortcut</th><th>Query-accelerated shortcut</th></tr></thead>
           <tbody>
             <tr><td>Performance</td><td>Reads OneLake directly on every query</td><td>Served from the acceleration cache</td></tr>
             <tr><td>Capacity cost</td><td>Query cost only</td><td><strong>Additional CU and storage</strong> for the cache</td></tr>
@@ -407,7 +407,7 @@ filled = latest.withColumn(<span class="st">"region"</span>, coalesce(col(<span 
       </div>
 
       <h3 id="eventstreams">Processing data with Eventstreams</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   SRC["Sources<br/>Event Hubs · IoT Hub · Kafka<br/>CDC · custom app · sample data"] --> ES["Eventstream"]
@@ -417,8 +417,8 @@ flowchart LR
   OPS --> D3["Activator"]
   OPS --> D4["Derived stream / custom endpoint"]
         </div>
-        <div class="mm-cap">Eventstream in edit mode: sources on the left, no-code processing in the middle, one or many destinations on the right.</div>
-      </div>
+        <figcaption class="mm-cap">Eventstream in edit mode: sources on the left, no-code processing in the middle, one or many destinations on the right.</figcaption>
+      </figure>
       <ul>
         <li><strong>Sources</strong> include Azure Event Hubs, IoT Hub, Kafka, database CDC feeds, Azure service events, sample data, and custom endpoints.</li>
         <li><strong>Processing operators</strong>: filter, manage fields, expand (flatten arrays), join, union, group by, aggregate.</li>
