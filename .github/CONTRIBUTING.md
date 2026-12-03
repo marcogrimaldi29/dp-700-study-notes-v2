@@ -23,7 +23,7 @@ Every report fits one of the five types in the issue template:
 
 | Type | What it covers | For example |
 | --- | --- | --- |
-| **Bug** | A link, the menu, the **On this page** contents, the theme toggle, a diagram or another site feature is broken | A Mermaid diagram doesn't redraw after you switch to dark mode, a contents link doesn't jump to its section, or a Microsoft Learn link returns 404 |
+| **Bug** | A link, the menu, the **On this page** contents, the theme toggle, a diagram or another site feature is broken, or can't be used with a keyboard or assistive technology | A Mermaid diagram doesn't redraw after you switch to dark mode, a Microsoft Learn link returns 404, or a button can't be reached with the keyboard |
 | **Content issue** | Something in the notes is wrong, unclear or missing | A PySpark, T-SQL or KQL sample doesn't run as written, a capacity figure is off, or a decision tree points to the wrong item type |
 | **Outdated content** | Microsoft Fabric or the DP-700 exam has changed since the page was written | A preview feature is now generally available, a setting has moved in the admin portal, or the study guide lists a skill the notes don't cover |
 | **Device issue** | The site displays or behaves badly on a specific device or browser | A wide comparison table overflows on a phone in portrait, or the menu won't close on a tablet |
@@ -53,6 +53,7 @@ Every report fits one of the five types in the issue template:
 - **An official source** for any content change — Microsoft Learn is best. A report without one may take longer, because every change has to be checked against the documentation before it goes in
 - **Whether the feature is in preview or generally available**, if it matters. The study guide says most questions cover generally available features, so the status changes what the notes should say
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device, operating system, browser and theme, and a screenshot if it shows the problem
+- **For an accessibility barrier:** start the title with *"Accessibility:"* and say what you were trying to do and what got in the way, plus any assistive technology you use. The [accessibility statement](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/blob/main/.github/ACCESSIBILITY.md) lists what's in place and what helps in a report
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly
 
 ## 🚫 Out of Scope
@@ -65,7 +66,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Anything private.** Issues are public, so leave out tenant and workspace IDs, connection strings, keys and tokens, and customer data, including in screenshots.
 - **Unofficial sources.** Exam dump sites, third-party practice tests and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/blob/main/.github/SECURITY.md), not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -77,11 +78,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/dp-700-study-notes-v2/blob/main/.github/SECURITY.md) has the details.
 
 ---
 
