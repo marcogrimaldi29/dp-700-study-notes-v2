@@ -28,7 +28,7 @@
 <body data-page="foundations">
   <div class="layout" style="--accent:var(--d0)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -55,7 +55,7 @@
 
       <p>The word that matters for the exam is <strong>SaaS</strong>. You do not provision storage accounts, Spark clusters, integration runtimes or SQL pools. Contrast with Azure Synapse + ADF, where each of those is a resource you create and manage.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   F["Microsoft Fabric<br/>(unified SaaS analytics)"] --> OL["OneLake<br/>single logical data lake"]
@@ -67,8 +67,8 @@ flowchart TD
   F --> PBI["Power BI<br/>Semantic model · Report"]
   OL --> D["Delta Lake / Parquet<br/>open format, one copy of data"]
         </div>
-        <div class="mm-cap">Every workload writes to the same OneLake in the same open Delta format — that is the core Fabric promise.</div>
-      </div>
+        <figcaption class="mm-cap">Every workload writes to the same OneLake in the same open Delta format — that is the core Fabric promise.</figcaption>
+      </figure>
 
       <h3 id="hierarchy">The tenancy hierarchy</h3>
       <p>Four levels, and questions about governance or security almost always turn on which level a setting lives at:</p>
@@ -107,7 +107,7 @@ flowchart TD
         </table>
       </div>
 
-      <h4>OneLake path anatomy</h4>
+      <h3>OneLake path anatomy</h3>
       <p>You will see this format in notebook code and in shortcut/pipeline configuration. Be able to read it:</p>
       <div class="code-block"><span class="lang">path</span><pre class="code"><code>abfss://<span class="st">&lt;workspace&gt;</span>@onelake.dfs.fabric.microsoft.com/<span class="st">&lt;item&gt;</span>.Lakehouse/Tables/<span class="st">&lt;table&gt;</span>
 abfss://<span class="st">&lt;workspace&gt;</span>@onelake.dfs.fabric.microsoft.com/<span class="st">&lt;item&gt;</span>.Lakehouse/Files/<span class="st">&lt;folder&gt;</span>
@@ -206,7 +206,7 @@ abfss://<span class="st">&lt;workspace&gt;</span>@onelake.dfs.fabric.microsoft.c
 
       <p>This is the highest-frequency decision on the exam. All three store data in OneLake; they differ in <strong>engine, write path and workload shape</strong>.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   S([Where should this data live?]) --> Q1{Primary access pattern}
@@ -216,8 +216,8 @@ flowchart TD
   LH --> SEP["SQL analytics endpoint<br/>auto-created, READ-ONLY"]
   WH --> XDB["Native cross-database queries<br/>across Warehouses + Lakehouse endpoints"]
         </div>
-        <div class="mm-cap">Pick the engine from the access pattern, not from the data format — all three are Delta/Parquet underneath.</div>
-      </div>
+        <figcaption class="mm-cap">Pick the engine from the access pattern, not from the data format — all three are Delta/Parquet underneath.</figcaption>
+      </figure>
 
       <div class="table-wrap">
         <table class="tbl t-teal">
@@ -250,7 +250,7 @@ flowchart TD
 
       <p>Delta Lake is the default table format across Fabric. It is Parquet data files plus a <code>_delta_log</code> transaction log, and that log is what buys you ACID, time travel and change feeds.</p>
 
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   T["Delta table folder"] --> L["_delta_log/"]
@@ -259,8 +259,8 @@ flowchart TD
   L --> J1["00000000000000000001.json"]
   L --> CP["00000000000000000010.checkpoint.parquet<br/>(checkpoint every 10 commits)"]
         </div>
-        <div class="mm-cap">Each commit writes a JSON entry; every 10th commit is compacted into a Parquet checkpoint so readers don't replay the whole log.</div>
-      </div>
+        <figcaption class="mm-cap">Each commit writes a JSON entry; every 10th commit is compacted into a Parquet checkpoint so readers don't replay the whole log.</figcaption>
+      </figure>
 
       <div class="table-wrap">
         <table class="tbl">

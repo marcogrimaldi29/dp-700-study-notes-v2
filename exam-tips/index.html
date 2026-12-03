@@ -28,7 +28,7 @@
 <body data-page="tips">
   <div class="layout" style="--accent:var(--d4)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2 class="toc-title">On this page</h2><nav id="toc-list"></nav></aside>
 
     <main class="content">
       <div class="page-head">
@@ -75,7 +75,7 @@
       <h2 id="trees">Master decision trees</h2>
 
       <h3 id="tree-store">Where should this data live?</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap" aria-labelledby="tree-store">
         <div class="mermaid">
 flowchart TD
   S([Storage decision]) --> Q1{Access pattern}
@@ -85,10 +85,10 @@ flowchart TD
   Q1 -->|"Already in a lake, don't duplicate"| SC["OneLake shortcut"]
   Q1 -->|"Live replica of an operational DB"| MR["Mirroring"]
         </div>
-      </div>
+      </figure>
 
       <h3 id="tree-transform">How should I transform it?</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap" aria-labelledby="tree-transform">
         <div class="mermaid">
 flowchart TD
   S([Transform decision]) --> Q1{Who and how big?}
@@ -98,10 +98,10 @@ flowchart TD
   Q1 -->|"Telemetry in an Eventhouse"| KQ["KQL / update policy"]
   Q1 -->|"Streaming with big joins"| SS["Spark structured streaming"]
         </div>
-      </div>
+      </figure>
 
       <h3 id="tree-orchestrate">How should I orchestrate it?</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap" aria-labelledby="tree-orchestrate">
         <div class="mermaid">
 flowchart TD
   S([Orchestration decision]) --> Q1{One step or many?}
@@ -113,10 +113,10 @@ flowchart TD
   TRG -->|"Time-based"| SCH["Schedule"]
   TRG -->|"File lands / job completes"| EVT["Event trigger via Real-Time hub"]
         </div>
-      </div>
+      </figure>
 
       <h3 id="tree-security">Which security control?</h3>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap" aria-labelledby="tree-security">
         <div class="mermaid">
 flowchart TD
   S([Security decision]) --> Q1{Granularity}
@@ -129,7 +129,7 @@ flowchart TD
   Q1 -->|"Show partial values only"| DDM["Dynamic data masking"]
   Q1 -->|"A folder in a Lakehouse"| FLS["OneLake data access role"]
         </div>
-      </div>
+      </figure>
 
       <!-- ============================================================= -->
       <h2 id="traps">Top exam traps</h2>
